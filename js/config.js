@@ -31,3 +31,12 @@ const gardenMixDefaults={amb:35,bamboo:30,garden_chime:25,koi:25,cicada:20,tea:2
 Object.assign(defs,{scarecrow:['Scarecrow','Scarecrow rustle',.25,'land'],windmill:['Windmill','Windmill',.25,'land'],sheep:['Sheep','Sheep calls',.25,'land'],meadow_wind:['Wind','Field breeze',.30,'air'],cow:['Cow','Cow calls',.25,'land']});
 Object.assign(phrases,{scarecrow:'a scarecrow watching the fields',windmill:'a windmill turning in the breeze',sheep:'sheep grazing nearby',meadow_wind:'a gentle wind across the wheat',cow:'a cow resting in the meadow'});
 const meadowMixDefaults={amb:35,scarecrow:25,windmill:25,sheep:25,meadow_wind:30,cow:25}; const meadowSourceGain={};
+
+const newWidths={"bamboo": 213, "garden_chime": 87, "koi": 276, "cicada": 52, "tea": 136, "scarecrow": 304, "meadow_wind": 280, "windmill": 214, "cow": 254, "sheep": 153};
+const newAnchors={"bamboo": [0.3251953125, 0.7502890173410405], "garden_chime": [0.8792317708333334, 0.49017341040462425], "koi": [0.51953125, 0.9109826589595376], "cicada": [0.2975260416666667, 0.4624277456647399], "tea": [0.9348958333333334, 0.6658959537572254], "scarecrow": [0.23307291666666666, 0.8715277777777778], "meadow_wind": [0.69140625, 0.24421296296296297], "windmill": [0.8365885416666666, 0.6053240740740741], "cow": [0.4908854166666667, 0.8715277777777778], "sheep": [0.7106119791666666, 0.8645833333333334]};
+const newAssetScene=k=>data[2].items.includes(k)?"garden":data[3].items.includes(k)?"meadow":null;
+const oldSpritePath=spritePath,oldIconPath=iconPath,oldObjectBounds=objectBounds;
+spritePath=k=>newAssetScene(k)?`assets/${newAssetScene(k)}-sprites/${k}.png`:oldSpritePath(k);
+iconPath=k=>newAssetScene(k)?`assets/${newAssetScene(k)}-icons/${k}.png`:oldIconPath(k);
+objectBounds=o=>{if(current<2)return oldObjectBounds(o);let w=newWidths[o.k]*W/1536,h=w*sprites[o.k].height/sprites[o.k].width;return {x:o.x*W-w/2,y:o.y*H-h,w,h}};
+defs.meadow_wind[0]="Cloud";
