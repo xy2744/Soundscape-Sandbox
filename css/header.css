@@ -1,0 +1,113 @@
+.header {
+  position: absolute;
+  inset: 4.1% 2.7% auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.header>* {
+  pointer-events: auto;
+}
+
+.brand {
+  color: #fbf3dd;
+  text-shadow: 0 2px 8px #162f3d55;
+}
+
+.wordmark {
+  font-weight: bold;
+  font-style: italic;
+  font-size: 3.45cqw;
+  letter-spacing: -.13cqw;
+  line-height: 1;
+}
+
+.leaf {
+  display: inline-block;
+  color: #b5ce80;
+  font-size: .75em;
+  margin-left: .1em;
+}
+
+.tag {
+  font-size: 1.28cqw;
+  font-style: italic;
+  text-align: center;
+  margin-top: .45cqw;
+  white-space: nowrap;
+}
+
+.navigation {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.25cqw;
+  white-space: nowrap;
+}
+
+.surface {
+  background: rgba(249,244,221,.96);
+  box-shadow: 0 .3cqw 1cqw #233c3c35,inset 0 1px 0 #fff9;
+}
+
+.arrow {
+  width: 3.55cqw;
+  height: 3.55cqw;
+  border-radius: 50%;
+  font-family: Arial;
+  font-size: 2.5cqw;
+  line-height: 1;
+}
+
+.scene-label {
+  border-radius: 5cqw;
+  min-width: 18.5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7cqw;
+  padding: .62cqw 1.6cqw;
+}
+
+.scene-label strong {
+  font-size: 1.7cqw;
+  line-height: 1.1;
+  display: block;
+}
+
+.scene-label small {
+  font-size: 1.03cqw;
+  color: #718566;
+  display: block;
+  text-align: center;
+}
+
+.scene-icon {
+  width: 2.3cqw;
+  height: 2.3cqw;
+}
+
+.actions {
+  display: flex;
+  gap: 1cqw;
+}
+
+.action {
+  width: 5cqw;
+  height: 4.55cqw;
+  border-radius: 1.45cqw;
+  display: grid;
+  place-content: center;
+  gap: .18cqw;
+  font-size: 1.05cqw;
+}
+
+.action svg {
+  width: 1.9cqw;
+  height: 1.9cqw;
+  margin: auto;
+}

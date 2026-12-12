@@ -1,0 +1,22 @@
+/* Rounded ivory application frame; landscape stays at its original aspect ratio. */
+#world{width:min(100vw,165dvh);aspect-ratio:1.65; background:#f4efdf;border-radius:1.65cqw;box-shadow:0 0 0 1px #a3a88d,0 .5cqw 2cqw #172d2850;}
+#scene{inset:7.425% .7% auto;width:98.6%;height:auto;aspect-ratio:16/9;border-radius:1.15cqw;}
+#world::after{content:"";position:absolute;inset:0;border:1px solid #b2b49d;border-radius:inherit;pointer-events:none;z-index:20;}
+.header{inset:.65cqw 2.5% auto;align-items:center;height:3.25cqw;}
+.brand{display:flex;align-items:center;gap:1.35cqw;color:#314c39;text-shadow:none;}
+.wordmark{font-size:2.85cqw;}
+.tag{font-size:1.15cqw;margin:0;padding-left:1.15cqw;border-left:1px solid #b9bba3;color:#777b65;}
+.navigation{top:4.65cqw;}
+.actions{gap:.7cqw;}
+.action{width:auto;height:2.65cqw;padding:0 .85cqw;display:flex;align-items:center;gap:.45cqw;border-radius:1.2cqw;border:1px solid #d5d3bf;box-shadow:none;font-size:1.05cqw;}
+.action svg{width:1.4cqw;height:1.4cqw;}
+
+/* Balanced frame: compact ivory header, full 16:9 landscape, floating dock. */
+#world{width:min(100vw,168dvh);aspect-ratio:1.68;background:#f4efdf;border-radius:clamp(8px,1.15vw,20px);box-shadow:0 0 0 1px #a3a88d,0 8px 28px #172d2840;}
+#scene{inset:auto;left:.55%;bottom:.92%;width:98.9%;height:auto;aspect-ratio:16/9;border-radius:.8cqw;}
+.header{inset:0 1.65% auto;height:3.4cqw;align-items:center;}
+.brand{gap:.9cqw;}.wordmark{font-size:2.35cqw;}.tag{font-size:1.02cqw;padding-left:.9cqw;}
+.navigation{top:4.5cqw;gap:1cqw;}.scene-label{min-width:17cqw;padding:.5cqw 1.25cqw;}.scene-label strong{font-size:1.55cqw;}.arrow{width:3.2cqw;height:3.2cqw;}
+.action{height:2.35cqw;padding:0 .8cqw;border-radius:.85cqw;}.action svg{width:1.3cqw;height:1.3cqw;}
+.dock{bottom:3.1%;padding:.55cqw 1cqw;gap:.65cqw;}.mixer{bottom:14.4%;}.hint{bottom:14.9%;}
+

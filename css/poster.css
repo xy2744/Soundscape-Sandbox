@@ -1,0 +1,44 @@
+.modal {
+  position: absolute;
+  inset: 0;
+  background: #192f2eb5;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  backdrop-filter: blur(5px);
+}
+
+.dialog {
+  background: #f7f1e1;
+  border-radius: 1.4cqw;
+  width: 40%;
+  max-height: 94%;
+  overflow: auto;
+  padding: 1.3cqw 1.65cqw;
+  text-align: center;
+  box-shadow: 0 1cqw 4cqw #15272155;
+}
+
+.poster {
+  width: 100%;
+  display: block;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: .7cqw;
+  margin-top: .7cqw;
+}
+
+.modal-actions button {
+  padding: .8cqw 1cqw;
+  border-radius: 2cqw;
+  background: #dfe6d5;
+  font-size: 1cqw;
+}
+
+.modal-actions button.primary {
+  background: #567852;
+  color: white;
+}
