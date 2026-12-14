@@ -20,8 +20,8 @@ function objectBounds(o){if(current===1&&o.k==='surf')return {x:0,y:H*.52,w:W,h:
 const forestMixDefaults={amb:45,tree:40,bird:35,rain:28,cat:55,tent:12};
 const forestSourceGain={amb:1,tree:2,bird:1,rain:1,cat:12,tent:0.5};
 // Beach-only default mix and recording gain calibration.
-const beachMixDefaults={amb:32,cloud:32,seagull:24,palm:35,surf:18,fire:18};
-const beachSourceGain={amb:0.75,cloud:2.5,seagull:0.65,palm:6,surf:1.6,fire:0.55};
+const beachMixDefaults={amb:32,cloud:32,seagull:24,palm:16,surf:18,fire:18};
+const beachSourceGain={amb:0.75,cloud:2.5,seagull:0.65,palm:3,surf:1.6,fire:0.55};
 
 
 Object.assign(defs,{bamboo:['Bamboo','Bamboo water',.30,'land'],garden_chime:['Chime','Wind chimes',.25,'air'],koi:['Koi','Water sounds',.25,'water'],cicada:['Cicada','Cicadas',.20,'land'],tea:['Tea','Tea boiling',.25,'land']});
@@ -30,13 +30,13 @@ const gardenMixDefaults={amb:35,bamboo:30,garden_chime:25,koi:25,cicada:20,tea:2
 
 Object.assign(defs,{scarecrow:['Scarecrow','Scarecrow rustle',.25,'land'],windmill:['Windmill','Windmill',.25,'land'],sheep:['Sheep','Sheep calls',.25,'land'],meadow_wind:['Wind','Field breeze',.30,'air'],cow:['Cow','Cow calls',.25,'land']});
 Object.assign(phrases,{scarecrow:'a scarecrow watching the fields',windmill:'a windmill turning in the breeze',sheep:'sheep grazing nearby',meadow_wind:'a gentle wind across the wheat',cow:'a cow resting in the meadow'});
-const meadowMixDefaults={amb:35,scarecrow:25,windmill:25,sheep:25,meadow_wind:30,cow:25}; const meadowSourceGain={};
+const meadowMixDefaults={amb:35,scarecrow:25,windmill:25,sheep:25,meadow_wind:30,cow:25}; const meadowSourceGain={windmill:0.35,sheep:0.35,cow:0.35};
 
-const newWidths={"bamboo": 213, "garden_chime": 87, "koi": 276, "cicada": 52, "tea": 136, "scarecrow": 304, "meadow_wind": 280, "windmill": 214, "cow": 254, "sheep": 153};
+const newWidths={"bamboo": 213, "garden_chime": 87, "koi": 193, "cicada": 36, "tea": 136, "scarecrow": 91, "meadow_wind": 280, "windmill": 214, "cow": 115, "sheep": 69};
 const newAnchors={"bamboo": [0.3251953125, 0.7502890173410405], "garden_chime": [0.8792317708333334, 0.49017341040462425], "koi": [0.51953125, 0.9109826589595376], "cicada": [0.2975260416666667, 0.4624277456647399], "tea": [0.9348958333333334, 0.6658959537572254], "scarecrow": [0.23307291666666666, 0.8715277777777778], "meadow_wind": [0.69140625, 0.24421296296296297], "windmill": [0.8365885416666666, 0.6053240740740741], "cow": [0.4908854166666667, 0.8715277777777778], "sheep": [0.7106119791666666, 0.8645833333333334]};
 const newAssetScene=k=>data[2].items.includes(k)?"garden":data[3].items.includes(k)?"meadow":null;
 const oldSpritePath=spritePath,oldIconPath=iconPath,oldObjectBounds=objectBounds;
 spritePath=k=>newAssetScene(k)?`assets/${newAssetScene(k)}-sprites/${k}.png`:oldSpritePath(k);
 iconPath=k=>newAssetScene(k)?`assets/${newAssetScene(k)}-icons/${k}.png`:oldIconPath(k);
-objectBounds=o=>{if(current<2)return oldObjectBounds(o);let w=newWidths[o.k]*W/1536,h=w*sprites[o.k].height/sprites[o.k].width;return {x:o.x*W-w/2,y:o.y*H-h,w,h}};
+objectBounds=o=>{if(current===3&&o.k==='meadow_wind')return {x:W*.22,y:H*.025,w:W*.36,h:H*.47};if(current<2)return oldObjectBounds(o);let w=newWidths[o.k]*W/1536,h=w*sprites[o.k].height/sprites[o.k].width;return {x:o.x*W-w/2,y:o.y*H-h,w,h}};
 defs.meadow_wind[0]="Cloud";
